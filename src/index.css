@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f3f8f1;
+  --color-surface: #ffffff;
+  --color-mint: #e3f1df;
+  --color-line: #d3e3cf;
+  --color-ink: #14301f;
+  --color-ink-soft: #4a6354;
+  --color-leaf: #16a34a;
+  --color-leaf-deep: #15803d;
+  --color-leaf-ink: #0f5f2d;
+  --color-gold: #d9a227;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+
+  --radius-control: 0.625rem;
+  --radius-panel: 1.25rem;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one moment of motion: the gold dot makes one lap of the ring. */
+@keyframes lap {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-lap {
+  transform-origin: 100px 100px;
+  animation: lap 3.2s steps(8, end) 1 0.4s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-lap {
+    animation: none;
+  }
+}

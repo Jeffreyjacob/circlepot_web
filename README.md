@@ -1,42 +1,75 @@
+# React + TypeScript + Vite
 
-# Circlepot Web
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Web app for **Circlepot**, a rotating savings (ajo/esusu) platform. Members join groups, pay into each cycle, and track who has paid and who collects next.
+Currently, two official plugins are available:
 
-> **Status:** in development. Talks to the Circlepot API in Paystack **test mode**.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Screens
+## React Compiler
 
-- My groups and pending invites
-- Group details: members, cycle progress, who has paid, amount remaining, due date
-- Payment history (per group and overall)
-- Create group (pot, seats, dates, frequency, late fee, held percentage)
-- Join via invite, with a clear notice about how the held payout works
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Tech stack
+## Expanding the ESLint configuration
 
-React, TypeScript, Vite, Tailwind CSS, shadcn/ui.
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## Getting started
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-```bash
-git clone https://github.com/<you>/circlepot-web.git
-cd circlepot-web
-npm install
-cp .env.example .env
-npm run dev
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
 
-## Environment variables
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-| Name | Description |
-| --- | --- |
-| `VITE_API_URL` | Base URL of the Circlepot API |
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-## Deployment
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-Deployed on Vercel. Set `VITE_API_URL` in the project settings.
-
-## Related
-
-- Backend: `circlepot-api`
+```
