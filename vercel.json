@@ -1,6 +1,9 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://circlepot-api.onrender.com/api/:path*" },
+    {
+      "source": "/api/:path*",
+      "destination": "https://circlepot-api.onrender.com/api/:path*"
+    },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
