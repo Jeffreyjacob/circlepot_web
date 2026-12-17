@@ -7,15 +7,97 @@ import { GuestOnly, RequireAuth } from "@/features/auth/guards";
 import { ErrorPage } from "@/pages/error-page";
 import { routes } from "./routes";
 
-const LandingPage = lazy(() => import("@/pages/landing-page").then((m) => ({ default: m.LandingPage })));
-const LoginPage = lazy(() => import("@/features/auth/pages/login-page").then((m) => ({ default: m.LoginPage })));
-const RegisterPage = lazy(() => import("@/features/auth/pages/register-page").then((m) => ({ default: m.RegisterPage })));
-const ForgotPasswordPage = lazy(() => import("@/features/auth/pages/forgot-password-page").then((m) => ({ default: m.ForgotPasswordPage })));
-const ResetPasswordPage = lazy(() => import("@/features/auth/pages/reset-password-page").then((m) => ({ default: m.ResetPasswordPage })));
-const VerifyEmailPage = lazy(() => import("@/features/auth/pages/verify-email-page").then((m) => ({ default: m.VerifyEmailPage })));
-const DashboardPage = lazy(() => import("@/pages/app/dashboard-page").then((m) => ({ default: m.DashboardPage })));
-const ComingSoonPage = lazy(() => import("@/pages/app/coming-soon-page").then((m) => ({ default: m.ComingSoonPage })));
-const NotFoundPage = lazy(() => import("@/pages/not-found-page").then((m) => ({ default: m.NotFoundPage })));
+const LandingPage = lazy(() =>
+  import("@/pages/landing-page").then((m) => ({ default: m.LandingPage })),
+);
+const LoginPage = lazy(() =>
+  import("@/features/auth/pages/login-page").then((m) => ({
+    default: m.LoginPage,
+  })),
+);
+const RegisterPage = lazy(() =>
+  import("@/features/auth/pages/register-page").then((m) => ({
+    default: m.RegisterPage,
+  })),
+);
+const ForgotPasswordPage = lazy(() =>
+  import("@/features/auth/pages/forgot-password-page").then((m) => ({
+    default: m.ForgotPasswordPage,
+  })),
+);
+const ResetPasswordPage = lazy(() =>
+  import("@/features/auth/pages/reset-password-page").then((m) => ({
+    default: m.ResetPasswordPage,
+  })),
+);
+const VerifyEmailPage = lazy(() =>
+  import("@/features/auth/pages/verify-email-page").then((m) => ({
+    default: m.VerifyEmailPage,
+  })),
+);
+const DashboardPage = lazy(() =>
+  import("@/pages/app/dashboard-page").then((m) => ({
+    default: m.DashboardPage,
+  })),
+);
+const SavingsListPage = lazy(() =>
+  import("@/features/savings/pages/savings-list-page").then((m) => ({
+    default: m.SavingsListPage,
+  })),
+);
+const SavingsNewPage = lazy(() =>
+  import("@/features/savings/pages/savings-new-page").then((m) => ({
+    default: m.SavingsNewPage,
+  })),
+);
+const SavingsDetailPage = lazy(() =>
+  import("@/features/savings/pages/savings-detail-page").then((m) => ({
+    default: m.SavingsDetailPage,
+  })),
+);
+const PaymentCallbackPage = lazy(() =>
+  import("@/features/savings/pages/payment-callback-page").then((m) => ({
+    default: m.PaymentCallbackPage,
+  })),
+);
+const CirclesListPage = lazy(() =>
+  import("@/features/circles/pages/circles-list-page").then((m) => ({
+    default: m.CirclesListPage,
+  })),
+);
+const CirclesNewPage = lazy(() =>
+  import("@/features/circles/pages/circles-new-page").then((m) => ({
+    default: m.CirclesNewPage,
+  })),
+);
+const CircleDetailPage = lazy(() =>
+  import("@/features/circles/pages/circle-detail-page").then((m) => ({
+    default: m.CircleDetailPage,
+  })),
+);
+const InvitesPage = lazy(() =>
+  import("@/features/circles/pages/invites-page").then((m) => ({
+    default: m.InvitesPage,
+  })),
+);
+const AccountsPage = lazy(() =>
+  import("@/features/accounts/pages/accounts-page").then((m) => ({
+    default: m.AccountsPage,
+  })),
+);
+const PaymentsPage = lazy(() =>
+  import("@/features/payments/pages/payments-page").then((m) => ({
+    default: m.PaymentsPage,
+  })),
+);
+const PayoutsPage = lazy(() =>
+  import("@/features/payouts/pages/payouts-page").then((m) => ({
+    default: m.PayoutsPage,
+  })),
+);
+const NotFoundPage = lazy(() =>
+  import("@/pages/not-found-page").then((m) => ({ default: m.NotFoundPage })),
+);
 
 function Loading() {
   return (
@@ -25,7 +107,9 @@ function Loading() {
   );
 }
 
-const page = (node: React.ReactNode) => <Suspense fallback={<Loading />}>{node}</Suspense>;
+const page = (node: React.ReactNode) => (
+  <Suspense fallback={<Loading />}>{node}</Suspense>
+);
 
 // Links in reminder emails point at /savings/:id and /groups/:id. Send them into the app.
 function RedirectTo({ base }: { base: string }) {
@@ -62,15 +146,33 @@ export const router = createBrowserRouter([
             element: <AppLayout />,
             children: [
               { index: true, element: page(<DashboardPage />) },
-              { path: "savings", element: page(<ComingSoonPage title="Savings" />) },
-              { path: "circles", element: page(<ComingSoonPage title="Circles" />) },
-              { path: "payments", element: page(<ComingSoonPage title="Payments" />) },
-              { path: "payouts", element: page(<ComingSoonPage title="Payouts" />) },
-              { path: "accounts", element: page(<ComingSoonPage title="Bank accounts" />) },
+              { path: "savings", element: page(<SavingsListPage />) },
+              { path: "savings/new", element: page(<SavingsNewPage />) },
+              { path: "savings/:id", element: page(<SavingsDetailPage />) },
+              { path: "circles", element: page(<CirclesListPage />) },
+              { path: "circles/new", element: page(<CirclesNewPage />) },
+              { path: "circles/:id", element: page(<CircleDetailPage />) },
+              { path: "invites", element: page(<InvitesPage />) },
+              { path: "payments", element: page(<PaymentsPage />) },
+              { path: "payouts", element: page(<PayoutsPage />) },
+              { path: "accounts", element: page(<AccountsPage />) },
               { path: "*", element: page(<NotFoundPage />) },
             ],
           },
-          { path: "savings/:id", element: <RedirectTo base={routes.savings} /> },
+          {
+            // Paystack sends people back here after paying.
+            element: <AppLayout />,
+            children: [
+              {
+                path: "payments/callback",
+                element: page(<PaymentCallbackPage />),
+              },
+            ],
+          },
+          {
+            path: "savings/:id",
+            element: <RedirectTo base={routes.savings} />,
+          },
           { path: "groups/:id", element: <RedirectTo base={routes.circles} /> },
         ],
       },

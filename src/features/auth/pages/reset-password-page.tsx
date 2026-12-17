@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
 import { routes } from "@/app/routes";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -28,13 +29,16 @@ export function ResetPasswordPage() {
     if (!token) return;
     setError(null);
     try {
-      await resetPasswordRequest(token, values.password);
+      const res = await resetPasswordRequest(token, values.password);
+      toast.success(res?.message ?? "Password updated. Please log in with your new password.");
       navigate(routes.login, {
         replace: true,
         state: { notice: "Password updated. Log in with your new password." },
       });
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
+      const message = e instanceof ApiError ? e.message : "Something went wrong. Try again.";
+      setError(message);
+      toast.error(message);
     }
   });
 

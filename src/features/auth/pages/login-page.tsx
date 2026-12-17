@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
 import { routes } from "@/app/routes";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -29,9 +30,12 @@ export function LoginPage() {
     setError(null);
     try {
       await login(values.email, values.password);
+      toast.success("Welcome back");
       navigate(state?.from ?? routes.app, { replace: true });
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
+      const message = e instanceof ApiError ? e.message : "Something went wrong. Try again.";
+      setError(message);
+      toast.error(message);
     }
   });
 

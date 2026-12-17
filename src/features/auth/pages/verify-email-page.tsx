@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 import { routes } from "@/app/routes";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -25,13 +26,15 @@ export function VerifyEmailPage() {
     if (!token || started.current) return;
     started.current = true;
     verifyEmailRequest(token)
-      .then(() => setState({ kind: "done" }))
-      .catch((e) =>
-        setState({
-          kind: "failed",
-          message: e instanceof ApiError ? e.message : "We couldn't verify your email. Try again.",
-        }),
-      );
+      .then((res) => {
+        toast.success(res?.message ?? "Email verified.");
+        setState({ kind: "done" });
+      })
+      .catch((e) => {
+        const message = e instanceof ApiError ? e.message : "We couldn't verify your email. Try again.";
+        toast.error(message);
+        setState({ kind: "failed", message });
+      });
   }, [token]);
 
   return (

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
 import { routes } from "@/app/routes";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -25,10 +26,13 @@ export function ForgotPasswordPage() {
   const onSubmit = handleSubmit(async (values) => {
     setError(null);
     try {
-      await forgotPasswordRequest(values.email);
+      const res = await forgotPasswordRequest(values.email);
+      toast.success(res?.message ?? "If an account exists for that email, we sent a reset link.");
       setSentTo(values.email);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Something went wrong. Try again.");
+      const message = e instanceof ApiError ? e.message : "Something went wrong. Try again.";
+      setError(message);
+      toast.error(message);
     }
   });
 

@@ -5,6 +5,12 @@ export type PendingPayment = {
   kind: "savings" | "installment";
   returnTo: string;
   label: string;
+  /** For savings payments: which goal and deposit, so the callback page can check them. */
+  goalId?: string;
+  depositId?: string;
+  /** For circle payments: which circle and installment. */
+  groupId?: string;
+  installmentId?: string;
 };
 
 const key = (reference: string) => `circlepot:payment:${reference}`;

@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { toast } from "sonner";
 import { api, refreshSession, setAccessToken, setSignedOutHandler } from "@/lib/api";
 import { queryClient } from "@/lib/query-client";
 
@@ -67,4 +68,8 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 }));
 
 // If any request finds the session dead, send the person back to log in.
-setSignedOutHandler(() => useAuthStore.getState().clear());
+setSignedOutHandler(() => {
+  const wasAuthed = useAuthStore.getState().status === "authed";
+  useAuthStore.getState().clear();
+  if (wasAuthed) toast.error("Your session has ended. Log in again.");
+});
